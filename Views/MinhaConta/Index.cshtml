@@ -31,12 +31,52 @@
     </div>
 </div>
 
-<h4>As minhas consultas</h4>
+@{
+    var proximas = Model.Consultas
+        .Where(c => c.DataHora >= DateTime.Now && c.Status != ClinicaDentistas.Models.StatusConsulta.Cancelada)
+        .OrderBy(c => c.DataHora).ToList();
+    var historico = Model.Consultas
+        .Where(c => c.DataHora < DateTime.Now || c.Status == ClinicaDentistas.Models.StatusConsulta.Realizada || c.Status == ClinicaDentistas.Models.StatusConsulta.Cancelada)
+        .OrderByDescending(c => c.DataHora).ToList();
+}
 
-@if (Model.Consultas.Any())
+<h4>Próximas consultas</h4>
+@if (proximas.Any())
 {
-    <table class="table table-striped table-hover">
+    <table class="table table-hover mb-4">
         <thead class="table-dark">
+            <tr>
+                <th>Data/Hora</th>
+                <th>Dentista</th>
+                <th>Especialidade</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in proximas)
+            {
+                <tr>
+                    <td>@c.DataHora.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@c.Dentista?.Nome</td>
+                    <td>@c.Dentista?.Especialidade?.Nome</td>
+                    <td>
+                        <span class="badge @(c.Status == ClinicaDentistas.Models.StatusConsulta.Confirmada ? "bg-success" : "bg-primary")">@c.Status</span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info mb-4">Não tem consultas futuras agendadas.</div>
+}
+
+<h4 class="text-muted">Histórico</h4>
+@if (historico.Any())
+{
+    <table class="table table-sm table-striped">
+        <thead class="table-secondary">
             <tr>
                 <th>Data/Hora</th>
                 <th>Dentista</th>
@@ -46,7 +86,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach (var c in Model.Consultas.OrderByDescending(x => x.DataHora))
+            @foreach (var c in historico)
             {
                 <tr>
                     <td>@c.DataHora.ToString("dd/MM/yyyy HH:mm")</td>
@@ -56,8 +96,6 @@
                         @{
                             var badge = c.Status switch
                             {
-                                ClinicaDentistas.Models.StatusConsulta.Agendada   => "badge bg-primary",
-                                ClinicaDentistas.Models.StatusConsulta.Confirmada => "badge bg-success",
                                 ClinicaDentistas.Models.StatusConsulta.Realizada  => "badge bg-secondary",
                                 ClinicaDentistas.Models.StatusConsulta.Cancelada  => "badge bg-danger",
                                 _ => "badge bg-light text-dark"
@@ -73,5 +111,5 @@
 }
 else
 {
-    <div class="alert alert-info">Ainda não tem consultas marcadas.</div>
+    <p class="text-muted">Sem consultas anteriores.</p>
 }

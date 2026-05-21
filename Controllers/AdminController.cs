@@ -144,6 +144,36 @@ public class AdminController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    public async Task<IActionResult> ResetSenha(string id)
+    {
+        var user = await _userManager.FindByIdAsync(id);
+        if (user is null) return NotFound();
+
+        return View(new ResetSenhaViewModel { Id = user.Id, Login = user.UserName ?? "" });
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> ResetSenha(ResetSenhaViewModel vm)
+    {
+        if (!ModelState.IsValid) return View(vm);
+
+        var user = await _userManager.FindByIdAsync(vm.Id);
+        if (user is null) return NotFound();
+
+        var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+        var result = await _userManager.ResetPasswordAsync(user, token, vm.NovaSenha);
+
+        if (!result.Succeeded)
+        {
+            foreach (var error in result.Errors)
+                ModelState.AddModelError(string.Empty, error.Description);
+            return View(vm);
+        }
+
+        TempData["Sucesso"] = $"Senha de {user.UserName} redefinida com sucesso.";
+        return RedirectToAction(nameof(Index));
+    }
+
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(string id)
     {

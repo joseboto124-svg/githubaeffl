@@ -1,0 +1,30 @@
+@model ClinicaDentistas.Models.ResetSenhaViewModel
+@{ ViewData["Title"] = "Redefinir Senha"; }
+
+<h2>Redefinir Senha</h2>
+<p class="text-muted">Utilizador: <strong>@Model.Login</strong></p>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="ResetSenha" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="Login" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="NovaSenha" class="form-label"></label>
+                <input asp-for="NovaSenha" type="password" class="form-control" />
+                <span asp-validation-for="NovaSenha" class="text-danger"></span>
+                <div class="form-text">Mínimo 6 caracteres, incluindo maiúscula, minúscula, número e símbolo.</div>
+            </div>
+
+            <button type="submit" class="btn btn-danger">Redefinir</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }

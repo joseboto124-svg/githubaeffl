@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ClinicaDentistas.Data;
@@ -10,10 +11,12 @@ namespace ClinicaDentistas.Controllers;
 public class PacientesController : Controller
 {
     private readonly ApplicationDbContext _context;
+    private readonly UserManager<IdentityUser> _userManager;
 
-    public PacientesController(ApplicationDbContext context)
+    public PacientesController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
     {
         _context = context;
+        _userManager = userManager;
     }
 
     public async Task<IActionResult> Index()
@@ -37,8 +40,37 @@ public class PacientesController : Controller
     public async Task<IActionResult> Create(Paciente paciente)
     {
         if (!ModelState.IsValid) return View(paciente);
+
         _context.Add(paciente);
         await _context.SaveChangesAsync();
+
+        // Criar acesso automático se ainda não existir
+        var existe = await _userManager.FindByNameAsync(paciente.NumeroUtente);
+        if (existe is null)
+        {
+            var user = new IdentityUser
+            {
+                UserName = paciente.NumeroUtente,
+                Email = $"{paciente.NumeroUtente}@utente.clinica.local",
+                EmailConfirmed = true
+            };
+            var senhaTemp = $"Utente@{paciente.NumeroUtente}";
+            var result = await _userManager.CreateAsync(user, senhaTemp);
+            if (result.Succeeded)
+            {
+                await _userManager.AddToRoleAsync(user, "Paciente");
+                TempData["Sucesso"] = $"Paciente criado. Acesso gerado — Nº Utente: {paciente.NumeroUtente} | Senha provisória: {senhaTemp}";
+            }
+            else
+            {
+                TempData["Aviso"] = $"Paciente criado, mas não foi possível criar o acesso: {string.Join("; ", result.Errors.Select(e => e.Description))}";
+            }
+        }
+        else
+        {
+            TempData["Aviso"] = $"Paciente criado. Já existe um acesso com o Nº de Utente {paciente.NumeroUtente}.";
+        }
+
         return RedirectToAction(nameof(Index));
     }
 

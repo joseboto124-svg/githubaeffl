@@ -1,6 +1,19 @@
 @model IEnumerable<ClinicaDentistas.Models.Paciente>
 @{ ViewData["Title"] = "Pacientes"; }
 
+@if (TempData["Sucesso"] is string sucesso)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @sucesso <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Aviso"] is string aviso)
+{
+    <div class="alert alert-warning alert-dismissible fade show">
+        @aviso <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2>Pacientes</h2>
     <a asp-action="Create" class="btn btn-primary">Novo Paciente</a>

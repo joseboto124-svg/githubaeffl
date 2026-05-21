@@ -49,6 +49,7 @@
                 </td>
                 <td class="text-end">
                     <a asp-action="Edit" asp-route-id="@u.Id" class="btn btn-sm btn-warning">Editar Perfil</a>
+                    <a asp-action="ResetSenha" asp-route-id="@u.Id" class="btn btn-sm btn-secondary">Redefinir Senha</a>
                     <form asp-action="Delete" asp-route-id="@u.Id" method="post" class="d-inline"
                           onsubmit="return confirm('Eliminar o utilizador @u.Login?')">
                         @Html.AntiForgeryToken()

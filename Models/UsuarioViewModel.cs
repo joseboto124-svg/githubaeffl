@@ -45,3 +45,15 @@ public class EditarUsuarioViewModel
 
     public List<string> RolesDisponiveis { get; set; } = new();
 }
+
+public class ResetSenhaViewModel
+{
+    public string Id { get; set; } = string.Empty;
+    public string Login { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Nova senha é obrigatória")]
+    [StringLength(100, MinimumLength = 6, ErrorMessage = "A senha deve ter pelo menos 6 caracteres")]
+    [DataType(DataType.Password)]
+    [Display(Name = "Nova senha")]
+    public string NovaSenha { get; set; } = string.Empty;
+}
