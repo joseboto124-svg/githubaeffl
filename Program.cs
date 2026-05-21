@@ -77,6 +77,44 @@ using (var scope = app.Services.CreateScope())
         await userManager.CreateAsync(admin, "Admin@123");
         await userManager.AddToRoleAsync(admin, "Admin");
     }
+
+    // Seed dentistas iniciais
+    var dentistasIniciais = new[]
+    {
+        (email: "carlos@clinica.pt", senha: "Dentista@OMD12345"),
+        (email: "ana@clinica.pt",    senha: "Dentista@OMD54321"),
+        (email: "paulo@clinica.pt",  senha: "Dentista@OMD99887"),
+    };
+    foreach (var (email, senha) in dentistasIniciais)
+    {
+        if (await userManager.FindByNameAsync(email) is null)
+        {
+            var u = new IdentityUser { UserName = email, Email = email, EmailConfirmed = true };
+            await userManager.CreateAsync(u, senha);
+            await userManager.AddToRoleAsync(u, "Dentista");
+        }
+    }
+
+    // Seed pacientes iniciais
+    var pacientesIniciais = new[]
+    {
+        (numUtente: "100000001", senha: "Utente@100000001"),
+        (numUtente: "100000002", senha: "Utente@100000002"),
+    };
+    foreach (var (numUtente, senha) in pacientesIniciais)
+    {
+        if (await userManager.FindByNameAsync(numUtente) is null)
+        {
+            var u = new IdentityUser
+            {
+                UserName = numUtente,
+                Email = $"{numUtente}@utente.clinica.local",
+                EmailConfirmed = true
+            };
+            await userManager.CreateAsync(u, senha);
+            await userManager.AddToRoleAsync(u, "Paciente");
+        }
+    }
 }
 
 app.Run();

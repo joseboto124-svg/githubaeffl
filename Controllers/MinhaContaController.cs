@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ClinicaDentistas.Data;
 using ClinicaDentistas.Models;
@@ -54,5 +55,55 @@ public class MinhaContaController : Controller
         await _context.SaveChangesAsync();
         TempData["Sucesso"] = "Dados actualizados com sucesso.";
         return RedirectToAction(nameof(Index));
+    }
+
+    public async Task<IActionResult> NovaConsulta()
+    {
+        await PopularViewBagConsulta();
+        return View(new NovaConsultaViewModel { DataHora = DateTime.Now.AddDays(1).Date.AddHours(9) });
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> NovaConsulta(NovaConsultaViewModel vm)
+    {
+        if (vm.DataHora <= DateTime.Now)
+            ModelState.AddModelError("DataHora", "A data e hora devem ser no futuro.");
+
+        if (!ModelState.IsValid)
+        {
+            await PopularViewBagConsulta(vm.EspecialidadeId);
+            return View(vm);
+        }
+
+        var paciente = await _context.Pacientes
+            .FirstOrDefaultAsync(p => p.NumeroUtente == User.Identity!.Name);
+        if (paciente is null) return View("SemCadastro");
+
+        _context.Add(new Consulta
+        {
+            PacienteId = paciente.Id,
+            DentistaId = vm.DentistaId,
+            DataHora = vm.DataHora,
+            Status = StatusConsulta.Agendada,
+            Observacoes = vm.Observacoes
+        });
+        await _context.SaveChangesAsync();
+
+        TempData["Sucesso"] = "Consulta solicitada com sucesso. Aguarde confirmação da clínica.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    private async Task PopularViewBagConsulta(int? especialidadeId = null)
+    {
+        var especialidades = await _context.Especialidades.OrderBy(e => e.Nome).ToListAsync();
+        var dentistas = await _context.Dentistas.Include(d => d.Especialidade).OrderBy(d => d.Nome).ToListAsync();
+
+        ViewBag.Especialidades = new SelectList(especialidades, "Id", "Nome", especialidadeId);
+        ViewBag.TodosDentistas = dentistas
+            .Select(d => new { d.Id, d.Nome, especialidadeId = d.EspecialidadeId, especialidade = d.Especialidade?.Nome })
+            .ToList();
+        ViewBag.Dentistas = new SelectList(
+            especialidadeId.HasValue ? dentistas.Where(d => d.EspecialidadeId == especialidadeId) : dentistas,
+            "Id", "Nome");
     }
 }
