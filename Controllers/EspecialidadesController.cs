@@ -18,7 +18,7 @@ public class EspecialidadesController : Controller
 
     public async Task<IActionResult> Index()
     {
-        return View(await _context.Especialidades.ToListAsync());
+        return View(await _context.Especialidades.Include(e => e.Dentistas).ToListAsync());
     }
 
     public async Task<IActionResult> Details(int? id)

@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using ClinicaDentistas.Data;
 using ClinicaDentistas.Models;
 
 namespace ClinicaDentistas.Controllers;
@@ -7,20 +9,31 @@ namespace ClinicaDentistas.Controllers;
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
+    private readonly ApplicationDbContext _context;
 
-    public HomeController(ILogger<HomeController> logger)
+    public HomeController(ILogger<HomeController> logger, ApplicationDbContext context)
     {
         _logger = logger;
+        _context = context;
     }
 
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
-        return View();
-    }
+        ViewBag.TotalDentistas = await _context.Dentistas.CountAsync();
+        ViewBag.TotalEspecialidades = await _context.Especialidades.CountAsync();
+        ViewBag.TotalPacientes = await _context.Pacientes.CountAsync();
+        ViewBag.TotalConsultas = await _context.Consultas.CountAsync();
 
-    public IActionResult Privacy()
-    {
-        return View();
+        var proximasConsultas = await _context.Consultas
+            .Include(c => c.Paciente)
+            .Include(c => c.Dentista)
+            .Where(c => c.DataHora >= DateTime.Now &&
+                        (c.Status == StatusConsulta.Agendada || c.Status == StatusConsulta.Confirmada))
+            .OrderBy(c => c.DataHora)
+            .Take(5)
+            .ToListAsync();
+
+        return View(proximasConsultas);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
