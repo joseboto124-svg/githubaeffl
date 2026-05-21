@@ -74,7 +74,7 @@ namespace ClinicaDentistas.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Cro")
+                    b.Property<string>("CedulaProfissional")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("TEXT");
@@ -103,29 +103,29 @@ namespace ClinicaDentistas.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Cro = "CRO-SP 12345",
-                            Email = "carlos@clinica.com",
+                            CedulaProfissional = "OMD-12345",
+                            Email = "carlos@clinica.pt",
                             EspecialidadeId = 1,
                             Nome = "Dr. Carlos Silva",
-                            Telefone = "(11) 9999-1111"
+                            Telefone = "912 111 222"
                         },
                         new
                         {
                             Id = 2,
-                            Cro = "CRO-SP 54321",
-                            Email = "ana@clinica.com",
+                            CedulaProfissional = "OMD-54321",
+                            Email = "ana@clinica.pt",
                             EspecialidadeId = 2,
-                            Nome = "Dra. Ana Souza",
-                            Telefone = "(11) 9999-2222"
+                            Nome = "Dra. Ana Sousa",
+                            Telefone = "912 333 444"
                         },
                         new
                         {
                             Id = 3,
-                            Cro = "CRO-SP 99887",
-                            Email = "paulo@clinica.com",
+                            CedulaProfissional = "OMD-99887",
+                            Email = "paulo@clinica.pt",
                             EspecialidadeId = 3,
                             Nome = "Dr. Paulo Lima",
-                            Telefone = "(11) 9999-3333"
+                            Telefone = "912 555 666"
                         });
                 });
 
@@ -152,14 +152,14 @@ namespace ClinicaDentistas.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Descricao = "Correção de dentes e maxilares mal posicionados",
+                            Descricao = "Correcção de dentes e maxilares mal posicionados",
                             Nome = "Ortodontia"
                         },
                         new
                         {
                             Id = 2,
                             Descricao = "Implantes dentários e reabilitação oral",
-                            Nome = "Implantodontia"
+                            Nome = "Implantologia"
                         },
                         new
                         {
@@ -171,12 +171,12 @@ namespace ClinicaDentistas.Data.Migrations
                         {
                             Id = 4,
                             Descricao = "Tratamento de gengiva e estruturas de suporte",
-                            Nome = "Periodontia"
+                            Nome = "Periodontologia"
                         },
                         new
                         {
                             Id = 5,
-                            Descricao = "Odontologia infantil",
+                            Descricao = "Medicina dentária infantil",
                             Nome = "Odontopediatria"
                         });
                 });
@@ -187,24 +187,24 @@ namespace ClinicaDentistas.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Cpf")
-                        .IsRequired()
-                        .HasMaxLength(14)
-                        .HasColumnType("TEXT");
-
                     b.Property<DateTime?>("DataNascimento")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Email")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Endereco")
+                    b.Property<string>("Morada")
                         .HasMaxLength(300)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("NumeroUtente")
+                        .IsRequired()
+                        .HasMaxLength(20)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Telefone")
@@ -218,20 +218,22 @@ namespace ClinicaDentistas.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Cpf = "123.456.789-00",
                             DataNascimento = new DateTime(1985, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "joao@email.com",
+                            Email = "joao@email.pt",
+                            Morada = "Rua das Flores, 10, Lisboa",
                             Nome = "João Pereira",
-                            Telefone = "(11) 8888-1111"
+                            NumeroUtente = "100000001",
+                            Telefone = "961 111 222"
                         },
                         new
                         {
                             Id = 2,
-                            Cpf = "987.654.321-00",
                             DataNascimento = new DateTime(1992, 7, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Email = "maria@email.com",
+                            Email = "maria@email.pt",
+                            Morada = "Av. da Liberdade, 50, Porto",
                             Nome = "Maria Oliveira",
-                            Telefone = "(11) 8888-2222"
+                            NumeroUtente = "100000002",
+                            Telefone = "961 333 444"
                         });
                 });
 

@@ -1,27 +1,17 @@
 @model ClinicaDentistas.Models.CriarUsuarioViewModel
-@{ ViewData["Title"] = "Novo Usuário"; }
+@{ ViewData["Title"] = "Novo Utilizador"; }
 
-<h2>Novo Usuário</h2>
+<h2>Novo Utilizador</h2>
 <hr />
 
 <div class="row">
     <div class="col-md-5">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label"></label>
-                <input asp-for="Email" class="form-control" type="email" />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <label asp-for="Senha" class="form-label"></label>
-                <input asp-for="Senha" class="form-control" type="password" />
-                <span asp-validation-for="Senha" class="text-danger"></span>
-                <div class="form-text">Mínimo 6 caracteres, ao menos um número.</div>
-            </div>
+
             <div class="mb-3">
                 <label asp-for="Role" class="form-label"></label>
-                <select asp-for="Role" class="form-select">
+                <select asp-for="Role" class="form-select" id="roleSelect">
                     <option value="">-- Selecione o perfil --</option>
                     @foreach (var role in Model.RolesDisponiveis)
                     {
@@ -30,10 +20,40 @@
                 </select>
                 <span asp-validation-for="Role" class="text-danger"></span>
             </div>
-            <button type="submit" class="btn btn-primary">Criar Usuário</button>
+
+            <div class="mb-3" id="campoEmail">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" type="email" placeholder="utilizador@exemplo.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3 d-none" id="campoUtente">
+                <label asp-for="NumeroUtente" class="form-label"></label>
+                <input asp-for="NumeroUtente" class="form-control" placeholder="ex: 100000001" />
+                <span asp-validation-for="NumeroUtente" class="text-danger"></span>
+                <div class="form-text">O paciente utilizará este número para iniciar sessão.</div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Senha" class="form-label"></label>
+                <input asp-for="Senha" class="form-control" type="password" />
+                <span asp-validation-for="Senha" class="text-danger"></span>
+                <div class="form-text">Mínimo 6 caracteres, pelo menos um número.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Criar Utilizador</button>
             <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
         </form>
     </div>
 </div>
 
-@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        document.getElementById('roleSelect').addEventListener('change', function () {
+            const isPaciente = this.value === 'Paciente';
+            document.getElementById('campoEmail').classList.toggle('d-none', isPaciente);
+            document.getElementById('campoUtente').classList.toggle('d-none', !isPaciente);
+        });
+    </script>
+}

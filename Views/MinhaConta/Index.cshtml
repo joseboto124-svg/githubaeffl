@@ -17,16 +17,16 @@
     <div class="card-header bg-primary text-white">Os meus dados</div>
     <div class="card-body">
         <dl class="row mb-0">
-            <dt class="col-sm-3">CPF</dt>
-            <dd class="col-sm-9">@Model.Cpf</dd>
+            <dt class="col-sm-3">Nº de Utente</dt>
+            <dd class="col-sm-9">@Model.NumeroUtente</dd>
             <dt class="col-sm-3">Data de Nascimento</dt>
             <dd class="col-sm-9">@Model.DataNascimento?.ToString("dd/MM/yyyy")</dd>
             <dt class="col-sm-3">Telefone</dt>
             <dd class="col-sm-9">@Model.Telefone</dd>
             <dt class="col-sm-3">E-mail</dt>
             <dd class="col-sm-9">@Model.Email</dd>
-            <dt class="col-sm-3">Endereço</dt>
-            <dd class="col-sm-9">@Model.Endereco</dd>
+            <dt class="col-sm-3">Morada</dt>
+            <dd class="col-sm-9">@Model.Morada</dd>
         </dl>
     </div>
 </div>
@@ -41,7 +41,7 @@
                 <th>Data/Hora</th>
                 <th>Dentista</th>
                 <th>Especialidade</th>
-                <th>Status</th>
+                <th>Estado</th>
                 <th>Observações</th>
             </tr>
         </thead>
@@ -73,5 +73,5 @@
 }
 else
 {
-    <div class="alert alert-info">Ainda não tem consultas agendadas.</div>
+    <div class="alert alert-info">Ainda não tem consultas marcadas.</div>
 }

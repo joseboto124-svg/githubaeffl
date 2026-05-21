@@ -28,14 +28,14 @@
                 <span asp-validation-for="DataHora" class="text-danger"></span>
             </div>
             <div class="mb-3">
-                <label asp-for="Status" class="form-label"></label>
+                <label asp-for="Status" class="form-label">Estado</label>
                 <select asp-for="Status" asp-items="Html.GetEnumSelectList<ClinicaDentistas.Models.StatusConsulta>()" class="form-select"></select>
             </div>
             <div class="mb-3">
                 <label asp-for="Observacoes" class="form-label"></label>
                 <textarea asp-for="Observacoes" class="form-control" rows="3"></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">Salvar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
             <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
         </form>
     </div>

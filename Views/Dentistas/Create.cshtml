@@ -14,9 +14,9 @@
                 <span asp-validation-for="Nome" class="text-danger"></span>
             </div>
             <div class="mb-3">
-                <label asp-for="Cro" class="form-label"></label>
-                <input asp-for="Cro" class="form-control" placeholder="CRO-SP 00000" />
-                <span asp-validation-for="Cro" class="text-danger"></span>
+                <label asp-for="CedulaProfissional" class="form-label"></label>
+                <input asp-for="CedulaProfissional" class="form-control" placeholder="OMD-00000" />
+                <span asp-validation-for="CedulaProfissional" class="text-danger"></span>
             </div>
             <div class="mb-3">
                 <label asp-for="EspecialidadeId" class="form-label"></label>
@@ -28,14 +28,12 @@
             <div class="mb-3">
                 <label asp-for="Telefone" class="form-label"></label>
                 <input asp-for="Telefone" class="form-control" />
-                <span asp-validation-for="Telefone" class="text-danger"></span>
             </div>
             <div class="mb-3">
                 <label asp-for="Email" class="form-label"></label>
                 <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
             </div>
-            <button type="submit" class="btn btn-primary">Salvar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
             <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
         </form>
     </div>

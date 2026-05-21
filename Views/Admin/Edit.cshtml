@@ -1,7 +1,7 @@
 @model ClinicaDentistas.Models.EditarUsuarioViewModel
-@{ ViewData["Title"] = "Editar Perfil de Usuário"; }
+@{ ViewData["Title"] = "Editar Perfil"; }
 
-<h2>Editar Perfil</h2>
+<h2>Editar Perfil de Utilizador</h2>
 <hr />
 
 <div class="row">
@@ -9,8 +9,8 @@
         <form asp-action="Edit">
             <input type="hidden" asp-for="Id" />
             <div class="mb-3">
-                <label asp-for="Email" class="form-label"></label>
-                <input asp-for="Email" class="form-control" readonly />
+                <label asp-for="Login" class="form-label"></label>
+                <input asp-for="Login" class="form-control" readonly />
             </div>
             <div class="mb-3">
                 <label asp-for="Role" class="form-label"></label>
@@ -22,7 +22,7 @@
                 </select>
                 <span asp-validation-for="Role" class="text-danger"></span>
             </div>
-            <button type="submit" class="btn btn-warning">Salvar</button>
+            <button type="submit" class="btn btn-warning">Guardar</button>
             <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
         </form>
     </div>

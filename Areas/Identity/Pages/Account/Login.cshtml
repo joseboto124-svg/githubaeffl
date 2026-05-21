@@ -1,0 +1,45 @@
+@page
+@using ClinicaDentistas.Areas.Identity.Pages.Account
+@model LoginModel
+@{ ViewData["Title"] = "Entrar"; }
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white text-center">
+                <h4 class="mb-0">&#x1F9B7; Clínica Dentistas</h4>
+            </div>
+            <div class="card-body p-4">
+                <h5 class="card-title mb-3">Iniciar sessão</h5>
+
+                <form id="account" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Email" class="form-label">E-mail ou Nº de Utente</label>
+                        <input asp-for="Input.Email" class="form-control" autocomplete="username" placeholder="ex: admin@clinica.com ou 100000001" />
+                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Password" class="form-label">Senha</label>
+                        <input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input asp-for="Input.RememberMe" class="form-check-input" />
+                        <label asp-for="Input.RememberMe" class="form-check-label">Manter sessão iniciada</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                </form>
+            </div>
+            <div class="card-footer text-center text-muted small">
+                Para obter acesso contacte a clínica.
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }

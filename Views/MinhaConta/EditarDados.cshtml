@@ -22,13 +22,13 @@
                 <input asp-for="Telefone" class="form-control" />
             </div>
             <div class="mb-3">
-                <label asp-for="Endereco" class="form-label"></label>
-                <input asp-for="Endereco" class="form-control" />
+                <label asp-for="Morada" class="form-label"></label>
+                <input asp-for="Morada" class="form-control" />
             </div>
             <div class="mb-3">
-                <label class="form-label">E-mail</label>
-                <input value="@Model.Email" class="form-control" readonly />
-                <div class="form-text">O e-mail não pode ser alterado aqui.</div>
+                <label class="form-label">Nº de Utente</label>
+                <input value="@Model.NumeroUtente" class="form-control" readonly />
+                <div class="form-text">O número de utente não pode ser alterado.</div>
             </div>
             <button type="submit" class="btn btn-warning">Guardar</button>
             <a asp-action="Index" class="btn btn-secondary">Cancelar</a>

@@ -1,16 +1,16 @@
 @model ClinicaDentistas.Models.Consulta
-@{ ViewData["Title"] = "Excluir Consulta"; }
+@{ ViewData["Title"] = "Eliminar Consulta"; }
 
-<h2>Confirmar Exclusão</h2>
+<h2>Confirmar Eliminação</h2>
 <hr />
 
 <div class="alert alert-danger">
-    Tem certeza que deseja excluir a consulta de <strong>@Model.Paciente?.Nome</strong>
+    Tem a certeza que pretende eliminar a consulta de <strong>@Model.Paciente?.Nome</strong>
     com <strong>@Model.Dentista?.Nome</strong> em @Model.DataHora.ToString("dd/MM/yyyy HH:mm")?
 </div>
 
 <form asp-action="Delete">
     <input type="hidden" asp-for="Id" />
-    <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+    <button type="submit" class="btn btn-danger">Confirmar Eliminação</button>
     <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
 </form>

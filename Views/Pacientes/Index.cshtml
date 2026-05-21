@@ -10,7 +10,7 @@
     <thead class="table-dark">
         <tr>
             <th>Nome</th>
-            <th>CPF</th>
+            <th>Nº de Utente</th>
             <th>Telefone</th>
             <th>E-mail</th>
             <th></th>
@@ -21,7 +21,7 @@
         {
             <tr>
                 <td>@item.Nome</td>
-                <td>@item.Cpf</td>
+                <td>@item.NumeroUtente</td>
                 <td>@item.Telefone</td>
                 <td>@item.Email</td>
                 <td class="text-end">
@@ -29,7 +29,7 @@
                     <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
                     @if (User.IsInRole("Admin") || User.IsInRole("Recepcionista"))
                     {
-                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Excluir</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Eliminar</a>
                     }
                 </td>
             </tr>

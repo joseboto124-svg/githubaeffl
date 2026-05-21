@@ -29,8 +29,8 @@ public class AdminController : Controller
             lista.Add(new UsuarioViewModel
             {
                 Id = u.Id,
-                Email = u.Email ?? "",
-                Role = roles.FirstOrDefault() ?? "Sem role"
+                Login = u.UserName ?? "",
+                Role = roles.FirstOrDefault() ?? "Sem perfil"
             });
         }
 
@@ -51,11 +51,37 @@ public class AdminController : Controller
     {
         vm.RolesDisponiveis = await _roleManager.Roles.Select(r => r.Name!).ToListAsync();
 
+        bool isPaciente = vm.Role == "Paciente";
+
+        if (isPaciente && string.IsNullOrWhiteSpace(vm.NumeroUtente))
+            ModelState.AddModelError("NumeroUtente", "O Nº de Utente é obrigatório para pacientes.");
+
+        if (!isPaciente && string.IsNullOrWhiteSpace(vm.Email))
+            ModelState.AddModelError("Email", "O e-mail é obrigatório para utilizadores de staff.");
+
         if (!ModelState.IsValid) return View(vm);
 
-        var user = new IdentityUser { UserName = vm.Email, Email = vm.Email, EmailConfirmed = true };
-        var result = await _userManager.CreateAsync(user, vm.Senha);
+        IdentityUser user;
+        if (isPaciente)
+        {
+            user = new IdentityUser
+            {
+                UserName = vm.NumeroUtente,
+                Email = $"{vm.NumeroUtente}@utente.clinica.local",
+                EmailConfirmed = true
+            };
+        }
+        else
+        {
+            user = new IdentityUser
+            {
+                UserName = vm.Email,
+                Email = vm.Email,
+                EmailConfirmed = true
+            };
+        }
 
+        var result = await _userManager.CreateAsync(user, vm.Senha);
         if (!result.Succeeded)
         {
             foreach (var error in result.Errors)
@@ -64,7 +90,8 @@ public class AdminController : Controller
         }
 
         await _userManager.AddToRoleAsync(user, vm.Role);
-        TempData["Sucesso"] = $"Usuário {vm.Email} criado com role {vm.Role}.";
+        var loginDisplay = isPaciente ? $"Nº Utente {vm.NumeroUtente}" : vm.Email;
+        TempData["Sucesso"] = $"Utilizador {loginDisplay} criado com perfil {vm.Role}.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -77,7 +104,7 @@ public class AdminController : Controller
         var vm = new EditarUsuarioViewModel
         {
             Id = user.Id,
-            Email = user.Email ?? "",
+            Login = user.UserName ?? "",
             Role = roles.FirstOrDefault() ?? "",
             RolesDisponiveis = await _roleManager.Roles.Select(r => r.Name!).ToListAsync()
         };
@@ -98,7 +125,7 @@ public class AdminController : Controller
         await _userManager.RemoveFromRolesAsync(user, rolesAtuais);
         await _userManager.AddToRoleAsync(user, vm.Role);
 
-        TempData["Sucesso"] = $"Role de {user.Email} atualizado para {vm.Role}.";
+        TempData["Sucesso"] = $"Perfil de {user.UserName} actualizado para {vm.Role}.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -108,15 +135,14 @@ public class AdminController : Controller
         var user = await _userManager.FindByIdAsync(id);
         if (user is null) return NotFound();
 
-        var currentUserId = _userManager.GetUserId(User);
-        if (user.Id == currentUserId)
+        if (user.Id == _userManager.GetUserId(User))
         {
-            TempData["Erro"] = "Você não pode excluir sua própria conta.";
+            TempData["Erro"] = "Não pode eliminar a sua própria conta.";
             return RedirectToAction(nameof(Index));
         }
 
         await _userManager.DeleteAsync(user);
-        TempData["Sucesso"] = $"Usuário {user.Email} excluído.";
+        TempData["Sucesso"] = $"Utilizador {user.UserName} eliminado.";
         return RedirectToAction(nameof(Index));
     }
 }

@@ -1,15 +1,15 @@
 @model ClinicaDentistas.Models.Dentista
-@{ ViewData["Title"] = "Excluir Dentista"; }
+@{ ViewData["Title"] = "Eliminar Dentista"; }
 
-<h2>Confirmar Exclusão</h2>
+<h2>Confirmar Eliminação</h2>
 <hr />
 
 <div class="alert alert-danger">
-    Tem certeza que deseja excluir o dentista <strong>@Model.Nome</strong> (@Model.Cro)?
+    Tem a certeza que pretende eliminar o dentista <strong>@Model.Nome</strong> (@Model.CedulaProfissional)?
 </div>
 
 <form asp-action="Delete">
     <input type="hidden" asp-for="Id" />
-    <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+    <button type="submit" class="btn btn-danger">Confirmar Eliminação</button>
     <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
 </form>

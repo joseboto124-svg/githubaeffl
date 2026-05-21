@@ -5,8 +5,8 @@
 <hr />
 
 <dl class="row">
-    <dt class="col-sm-3">CRO</dt>
-    <dd class="col-sm-9">@Model.Cro</dd>
+    <dt class="col-sm-3">Cédula Profissional</dt>
+    <dd class="col-sm-9">@Model.CedulaProfissional</dd>
     <dt class="col-sm-3">Especialidade</dt>
     <dd class="col-sm-9">@Model.Especialidade?.Nome</dd>
     <dt class="col-sm-3">Telefone</dt>
@@ -15,11 +15,11 @@
     <dd class="col-sm-9">@Model.Email</dd>
 </dl>
 
-<h4 class="mt-3">Consultas Agendadas</h4>
+<h4 class="mt-3">Consultas Marcadas</h4>
 @if (Model.Consultas.Any())
 {
     <table class="table table-sm">
-        <thead><tr><th>Data/Hora</th><th>Paciente</th><th>Status</th></tr></thead>
+        <thead><tr><th>Data/Hora</th><th>Paciente</th><th>Estado</th></tr></thead>
         <tbody>
             @foreach (var c in Model.Consultas.OrderByDescending(x => x.DataHora))
             {
@@ -32,7 +32,7 @@
         </tbody>
     </table>
 }
-else { <p class="text-muted">Nenhuma consulta registrada.</p> }
+else { <p class="text-muted">Nenhuma consulta registada.</p> }
 
 <div class="mt-3">
     @if (User.IsInRole("Admin"))

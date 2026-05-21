@@ -10,10 +10,10 @@ public class Dentista
     [StringLength(150)]
     public string Nome { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "CRO é obrigatório")]
+    [Required(ErrorMessage = "Cédula Profissional é obrigatória")]
     [StringLength(20)]
-    [Display(Name = "CRO")]
-    public string Cro { get; set; } = string.Empty;
+    [Display(Name = "Cédula Profissional (OMD)")]
+    public string CedulaProfissional { get; set; } = string.Empty;
 
     [Phone]
     [Display(Name = "Telefone")]

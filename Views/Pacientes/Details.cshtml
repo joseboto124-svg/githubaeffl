@@ -5,23 +5,23 @@
 <hr />
 
 <dl class="row">
-    <dt class="col-sm-3">CPF</dt>
-    <dd class="col-sm-9">@Model.Cpf</dd>
+    <dt class="col-sm-3">Nº de Utente</dt>
+    <dd class="col-sm-9">@Model.NumeroUtente</dd>
     <dt class="col-sm-3">Data de Nascimento</dt>
     <dd class="col-sm-9">@Model.DataNascimento?.ToString("dd/MM/yyyy")</dd>
     <dt class="col-sm-3">Telefone</dt>
     <dd class="col-sm-9">@Model.Telefone</dd>
     <dt class="col-sm-3">E-mail</dt>
     <dd class="col-sm-9">@Model.Email</dd>
-    <dt class="col-sm-3">Endereço</dt>
-    <dd class="col-sm-9">@Model.Endereco</dd>
+    <dt class="col-sm-3">Morada</dt>
+    <dd class="col-sm-9">@Model.Morada</dd>
 </dl>
 
 <h4 class="mt-3">Histórico de Consultas</h4>
 @if (Model.Consultas.Any())
 {
     <table class="table table-sm">
-        <thead><tr><th>Data/Hora</th><th>Dentista</th><th>Status</th><th>Observações</th></tr></thead>
+        <thead><tr><th>Data/Hora</th><th>Dentista</th><th>Estado</th><th>Observações</th></tr></thead>
         <tbody>
             @foreach (var c in Model.Consultas.OrderByDescending(x => x.DataHora))
             {
@@ -35,7 +35,7 @@
         </tbody>
     </table>
 }
-else { <p class="text-muted">Nenhuma consulta registrada.</p> }
+else { <p class="text-muted">Nenhuma consulta registada.</p> }
 
 <div class="mt-3">
     <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
