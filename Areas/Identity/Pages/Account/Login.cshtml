@@ -12,7 +12,7 @@
             <div class="card-body p-4">
                 <h5 class="card-title mb-3">Iniciar sessão</h5>
 
-                <form id="account" method="post" asp-page="/Account/Login">
+                <form id="account" method="post">
                     @Html.AntiForgeryToken()
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
@@ -24,7 +24,7 @@
 
                     <div class="mb-3">
                         <label asp-for="Input.Password" class="form-label">Senha</label>
-                        <input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+                        <input asp-for="Input.Password" type="password" class="form-control" autocomplete="current-password" />
                         <span asp-validation-for="Input.Password" class="text-danger"></span>
                     </div>
 
