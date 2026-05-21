@@ -19,6 +19,9 @@ public class HomeController : Controller
 
     public async Task<IActionResult> Index()
     {
+        if (User.IsInRole("Paciente"))
+            return RedirectToAction("Index", "MinhaConta");
+
         ViewBag.TotalDentistas = await _context.Dentistas.CountAsync();
         ViewBag.TotalEspecialidades = await _context.Especialidades.CountAsync();
         ViewBag.TotalPacientes = await _context.Pacientes.CountAsync();

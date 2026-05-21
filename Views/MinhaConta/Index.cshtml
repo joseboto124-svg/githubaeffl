@@ -1,0 +1,77 @@
+@model ClinicaDentistas.Models.Paciente
+@{ ViewData["Title"] = "A Minha Conta"; }
+
+@if (TempData["Sucesso"] is string sucesso)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @sucesso <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Olá, @Model.Nome</h2>
+    <a asp-action="EditarDados" class="btn btn-warning btn-sm">Editar os meus dados</a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">Os meus dados</div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">CPF</dt>
+            <dd class="col-sm-9">@Model.Cpf</dd>
+            <dt class="col-sm-3">Data de Nascimento</dt>
+            <dd class="col-sm-9">@Model.DataNascimento?.ToString("dd/MM/yyyy")</dd>
+            <dt class="col-sm-3">Telefone</dt>
+            <dd class="col-sm-9">@Model.Telefone</dd>
+            <dt class="col-sm-3">E-mail</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+            <dt class="col-sm-3">Endereço</dt>
+            <dd class="col-sm-9">@Model.Endereco</dd>
+        </dl>
+    </div>
+</div>
+
+<h4>As minhas consultas</h4>
+
+@if (Model.Consultas.Any())
+{
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Data/Hora</th>
+                <th>Dentista</th>
+                <th>Especialidade</th>
+                <th>Status</th>
+                <th>Observações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model.Consultas.OrderByDescending(x => x.DataHora))
+            {
+                <tr>
+                    <td>@c.DataHora.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@c.Dentista?.Nome</td>
+                    <td>@c.Dentista?.Especialidade?.Nome</td>
+                    <td>
+                        @{
+                            var badge = c.Status switch
+                            {
+                                ClinicaDentistas.Models.StatusConsulta.Agendada   => "badge bg-primary",
+                                ClinicaDentistas.Models.StatusConsulta.Confirmada => "badge bg-success",
+                                ClinicaDentistas.Models.StatusConsulta.Realizada  => "badge bg-secondary",
+                                ClinicaDentistas.Models.StatusConsulta.Cancelada  => "badge bg-danger",
+                                _ => "badge bg-light text-dark"
+                            };
+                        }
+                        <span class="@badge">@c.Status</span>
+                    </td>
+                    <td>@c.Observacoes</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">Ainda não tem consultas agendadas.</div>
+}
