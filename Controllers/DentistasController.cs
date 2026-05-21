@@ -79,7 +79,6 @@ public class DentistasController : Controller
         _context.Add(dentista);
         await _context.SaveChangesAsync();
 
-        // Criar acesso automático se o e-mail ainda não tiver login
         if (!string.IsNullOrWhiteSpace(dentista.Email))
         {
             var existe = await _userManager.FindByNameAsync(dentista.Email);

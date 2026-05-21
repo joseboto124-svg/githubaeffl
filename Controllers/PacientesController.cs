@@ -44,7 +44,6 @@ public class PacientesController : Controller
         _context.Add(paciente);
         await _context.SaveChangesAsync();
 
-        // Criar acesso automático se ainda não existir
         var existe = await _userManager.FindByNameAsync(paciente.NumeroUtente);
         if (existe is null)
         {

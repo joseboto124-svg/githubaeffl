@@ -78,7 +78,6 @@ using (var scope = app.Services.CreateScope())
         await userManager.AddToRoleAsync(admin, "Admin");
     }
 
-    // Seed dentistas iniciais
     var dentistasIniciais = new[]
     {
         (email: "carlos@clinica.pt", senha: "Dentista@OMD12345"),
@@ -95,7 +94,6 @@ using (var scope = app.Services.CreateScope())
         }
     }
 
-    // Seed pacientes iniciais
     var pacientesIniciais = new[]
     {
         (numUtente: "100000001", senha: "Utente@100000001"),
