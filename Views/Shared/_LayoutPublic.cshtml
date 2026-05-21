@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        /* ── HERO ── */
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+        }
+        .hero-overlay {
+            background: rgba(13, 110, 253, 0.72);
+            width: 100%;
+            padding: 80px 0;
+        }
+        .hero-sub   { font-size: 1.1rem; letter-spacing: 3px; text-transform: uppercase; opacity: .85; }
+        .hero-title { font-size: 3rem; font-weight: 800; }
+        .hero-desc  { font-size: 1.15rem; opacity: .9; }
+
+        /* ── DESTAQUES ── */
+        .destaque-icon { font-size: 2.8rem; }
+
+        /* ── ESPECIALIDADES ── */
+        .especialidade-card { transition: transform .2s; }
+        .especialidade-card:hover { transform: translateY(-4px); }
+        .esp-icon { font-size: 2rem; }
+
+        /* ── PORQUE NÓS ── */
+        .porque-box { border-top: 4px solid #0d6efd; }
+
+        /* ── NAV PÚBLICO ── */
+        .navbar-pub { background: rgba(255,255,255,.97); }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-sm navbar-pub shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary fs-5" asp-controller="Home" asp-action="Index">
+                &#x1F9B7; Clínica Dentistas
+            </a>
+            <div class="ms-auto">
+                <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary btn-sm px-3">
+                    Iniciar Sessão
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-dark text-white py-3 text-center small">
+        &copy; @DateTime.Now.Year Clínica Dentistas &mdash; Todos os direitos reservados
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

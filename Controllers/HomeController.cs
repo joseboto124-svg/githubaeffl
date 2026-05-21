@@ -22,6 +22,14 @@ public class HomeController : Controller
         if (User.IsInRole("Paciente"))
             return RedirectToAction("Index", "MinhaConta");
 
+        // Visitante não autenticado → landing page pública
+        if (!User.Identity?.IsAuthenticated ?? true)
+        {
+            var especialidades = await _context.Especialidades.ToListAsync();
+            return View("Landing", especialidades);
+        }
+
+        // Staff autenticado → dashboard
         ViewBag.TotalDentistas = await _context.Dentistas.CountAsync();
         ViewBag.TotalEspecialidades = await _context.Especialidades.CountAsync();
         ViewBag.TotalPacientes = await _context.Pacientes.CountAsync();
