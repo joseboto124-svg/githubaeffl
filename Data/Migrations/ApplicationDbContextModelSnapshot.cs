@@ -85,6 +85,9 @@ namespace ClinicaDentistas.Data.Migrations
                     b.Property<int>("EspecialidadeId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Foto")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasMaxLength(150)

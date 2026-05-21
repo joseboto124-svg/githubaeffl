@@ -27,5 +27,8 @@ public class Dentista
     public int EspecialidadeId { get; set; }
     public Especialidade? Especialidade { get; set; }
 
+    [Display(Name = "Foto")]
+    public string? Foto { get; set; }
+
     public ICollection<Consulta> Consultas { get; set; } = new List<Consulta>();
 }

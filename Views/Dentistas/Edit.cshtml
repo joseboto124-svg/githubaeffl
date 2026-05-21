@@ -6,7 +6,7 @@
 
 <div class="row">
     <div class="col-md-6">
-        <form asp-action="Edit">
+        <form asp-action="Edit" enctype="multipart/form-data">
             <input type="hidden" asp-for="Id" />
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="mb-3">
@@ -30,6 +30,22 @@
             <div class="mb-3">
                 <label asp-for="Email" class="form-label"></label>
                 <input asp-for="Email" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Foto</label>
+                @if (!string.IsNullOrEmpty(Model.Foto))
+                {
+                    <div class="mb-2">
+                        <img src="@Model.Foto" alt="Foto actual" class="rounded-circle"
+                             style="width:100px;height:100px;object-fit:cover;" />
+                    </div>
+                    <div class="form-check mb-2">
+                        <input type="checkbox" name="removerFoto" value="true" class="form-check-input" id="removerFoto" />
+                        <label class="form-check-label text-danger" for="removerFoto">Remover foto actual</label>
+                    </div>
+                }
+                <input type="file" name="foto" class="form-control" accept="image/*" />
+                <div class="form-text">Deixe em branco para manter a foto actual.</div>
             </div>
             <button type="submit" class="btn btn-warning">Guardar</button>
             <a asp-action="Index" class="btn btn-secondary">Cancelar</a>

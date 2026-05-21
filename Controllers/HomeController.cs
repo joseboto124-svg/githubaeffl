@@ -25,8 +25,12 @@ public class HomeController : Controller
         // Visitante não autenticado → landing page pública
         if (!User.Identity?.IsAuthenticated ?? true)
         {
-            var especialidades = await _context.Especialidades.ToListAsync();
-            return View("Landing", especialidades);
+            var vm = new LandingViewModel
+            {
+                Especialidades = await _context.Especialidades.ToListAsync(),
+                Dentistas = await _context.Dentistas.Include(d => d.Especialidade).OrderBy(d => d.Nome).ToListAsync()
+            };
+            return View("Landing", vm);
         }
 
         // Staff autenticado → dashboard

@@ -13,11 +13,31 @@ public class DentistasController : Controller
 {
     private readonly ApplicationDbContext _context;
     private readonly UserManager<IdentityUser> _userManager;
+    private readonly IWebHostEnvironment _env;
 
-    public DentistasController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
+    public DentistasController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IWebHostEnvironment env)
     {
         _context = context;
         _userManager = userManager;
+        _env = env;
+    }
+
+    private async Task<string?> GuardarFoto(IFormFile? foto)
+    {
+        if (foto is null || foto.Length == 0) return null;
+        var dir = Path.Combine(_env.WebRootPath, "uploads", "dentistas");
+        Directory.CreateDirectory(dir);
+        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(foto.FileName)}";
+        using var stream = new FileStream(Path.Combine(dir, fileName), FileMode.Create);
+        await foto.CopyToAsync(stream);
+        return $"/uploads/dentistas/{fileName}";
+    }
+
+    private void EliminarFoto(string? foto)
+    {
+        if (string.IsNullOrEmpty(foto)) return;
+        var path = Path.Combine(_env.WebRootPath, foto.TrimStart('/'));
+        if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
     }
 
     public async Task<IActionResult> Index()
@@ -47,7 +67,7 @@ public class DentistasController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Admin")]
-    public async Task<IActionResult> Create(Dentista dentista)
+    public async Task<IActionResult> Create(Dentista dentista, IFormFile? foto)
     {
         if (!ModelState.IsValid)
         {
@@ -55,6 +75,7 @@ public class DentistasController : Controller
             return View(dentista);
         }
 
+        dentista.Foto = await GuardarFoto(foto);
         _context.Add(dentista);
         await _context.SaveChangesAsync();
 
@@ -107,7 +128,7 @@ public class DentistasController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Admin")]
-    public async Task<IActionResult> Edit(int id, Dentista dentista)
+    public async Task<IActionResult> Edit(int id, Dentista dentista, IFormFile? foto, bool removerFoto = false)
     {
         if (id != dentista.Id) return NotFound();
         if (!ModelState.IsValid)
@@ -117,6 +138,21 @@ public class DentistasController : Controller
         }
         try
         {
+            var original = await _context.Dentistas.AsNoTracking().FirstOrDefaultAsync(d => d.Id == id);
+            if (removerFoto)
+            {
+                EliminarFoto(original?.Foto);
+                dentista.Foto = null;
+            }
+            else if (foto is not null && foto.Length > 0)
+            {
+                EliminarFoto(original?.Foto);
+                dentista.Foto = await GuardarFoto(foto);
+            }
+            else
+            {
+                dentista.Foto = original?.Foto;
+            }
             _context.Update(dentista);
             await _context.SaveChangesAsync();
         }
@@ -143,7 +179,11 @@ public class DentistasController : Controller
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
         var dentista = await _context.Dentistas.FindAsync(id);
-        if (dentista is not null) _context.Dentistas.Remove(dentista);
+        if (dentista is not null)
+        {
+            EliminarFoto(dentista.Foto);
+            _context.Dentistas.Remove(dentista);
+        }
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }

@@ -1,4 +1,4 @@
-@model IEnumerable<ClinicaDentistas.Models.Especialidade>
+@model ClinicaDentistas.Models.LandingViewModel
 @{ ViewData["Title"] = "Clínica Dentistas"; Layout = "_LayoutPublic"; }
 
 <!-- HERO -->
@@ -44,7 +44,7 @@
         <h2 class="text-center fw-bold mb-1">As nossas especialidades</h2>
         <p class="text-center text-muted mb-5">Oferecemos um vasto leque de tratamentos em medicina dentária</p>
         <div class="row g-4">
-            @foreach (var e in Model)
+            @foreach (var e in Model.Especialidades)
             {
                 <div class="col-sm-6 col-lg-4">
                     <div class="card h-100 border-0 shadow-sm especialidade-card">
@@ -59,6 +59,39 @@
         </div>
     </div>
 </section>
+
+<!-- EQUIPA -->
+@if (Model.Dentistas.Any())
+{
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-1">A nossa equipa</h2>
+        <p class="text-center text-muted mb-5">Conheça os nossos especialistas</p>
+        <div class="row g-4 justify-content-center">
+            @foreach (var d in Model.Dentistas)
+            {
+                <div class="col-sm-6 col-lg-3 text-center">
+                    <div class="card border-0 shadow-sm h-100 py-4 px-3">
+                        @if (!string.IsNullOrEmpty(d.Foto))
+                        {
+                            <img src="@d.Foto" alt="@d.Nome"
+                                 class="rounded-circle mx-auto mb-3"
+                                 style="width:120px;height:120px;object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3"
+                                 style="width:120px;height:120px;font-size:2.5rem;">&#x1F9B7;</div>
+                        }
+                        <h6 class="fw-bold mb-1">@d.Nome</h6>
+                        <p class="text-muted small mb-0">@d.Especialidade?.Nome</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+}
 
 <!-- PORQUÊ NÓS -->
 <section class="py-5 bg-primary text-white">
