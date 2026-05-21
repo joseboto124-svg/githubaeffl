@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -11,10 +12,12 @@ namespace ClinicaDentistas.Controllers;
 public class DentistasController : Controller
 {
     private readonly ApplicationDbContext _context;
+    private readonly UserManager<IdentityUser> _userManager;
 
-    public DentistasController(ApplicationDbContext context)
+    public DentistasController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
     {
         _context = context;
+        _userManager = userManager;
     }
 
     public async Task<IActionResult> Index()
@@ -51,8 +54,45 @@ public class DentistasController : Controller
             ViewData["EspecialidadeId"] = new SelectList(_context.Especialidades, "Id", "Nome", dentista.EspecialidadeId);
             return View(dentista);
         }
+
         _context.Add(dentista);
         await _context.SaveChangesAsync();
+
+        // Criar acesso automático se o e-mail ainda não tiver login
+        if (!string.IsNullOrWhiteSpace(dentista.Email))
+        {
+            var existe = await _userManager.FindByNameAsync(dentista.Email);
+            if (existe is null)
+            {
+                var user = new IdentityUser
+                {
+                    UserName = dentista.Email,
+                    Email = dentista.Email,
+                    EmailConfirmed = true
+                };
+                var cedula = new string(dentista.CedulaProfissional.Where(char.IsLetterOrDigit).ToArray());
+                var senhaTemp = $"Dentista@{cedula}";
+                var result = await _userManager.CreateAsync(user, senhaTemp);
+                if (result.Succeeded)
+                {
+                    await _userManager.AddToRoleAsync(user, "Dentista");
+                    TempData["Sucesso"] = $"Dentista criado. Acesso gerado — Login: {dentista.Email} | Senha provisória: {senhaTemp}";
+                }
+                else
+                {
+                    TempData["Aviso"] = $"Dentista criado, mas não foi possível criar o acesso: {string.Join("; ", result.Errors.Select(e => e.Description))}";
+                }
+            }
+            else
+            {
+                TempData["Aviso"] = $"Dentista criado. Já existe um acesso com o e-mail {dentista.Email}.";
+            }
+        }
+        else
+        {
+            TempData["Aviso"] = "Dentista criado sem e-mail — não foi possível criar acesso automático. Defina um e-mail e crie o acesso manualmente em Utilizadores.";
+        }
+
         return RedirectToAction(nameof(Index));
     }
 
