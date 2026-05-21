@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using ClinicaDentistas.Data;
 using ClinicaDentistas.Models;
 
 namespace ClinicaDentistas.Controllers;
@@ -11,26 +12,40 @@ public class AdminController : Controller
 {
     private readonly UserManager<IdentityUser> _userManager;
     private readonly RoleManager<IdentityRole> _roleManager;
+    private readonly ApplicationDbContext _context;
 
-    public AdminController(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
+    public AdminController(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext context)
     {
         _userManager = userManager;
         _roleManager = roleManager;
+        _context = context;
     }
 
     public async Task<IActionResult> Index()
     {
         var usuarios = await _userManager.Users.ToListAsync();
+        var pacientes = await _context.Pacientes.ToListAsync();
+        var dentistas = await _context.Dentistas.ToListAsync();
         var lista = new List<UsuarioViewModel>();
 
         foreach (var u in usuarios)
         {
             var roles = await _userManager.GetRolesAsync(u);
+            var role = roles.FirstOrDefault() ?? "Sem perfil";
+
+            var nome = role switch
+            {
+                "Paciente" => pacientes.FirstOrDefault(p => p.NumeroUtente == u.UserName)?.Nome ?? "—",
+                "Dentista" => dentistas.FirstOrDefault(d => d.Email == u.Email)?.Nome ?? "—",
+                _ => "—"
+            };
+
             lista.Add(new UsuarioViewModel
             {
                 Id = u.Id,
                 Login = u.UserName ?? "",
-                Role = roles.FirstOrDefault() ?? "Sem perfil"
+                Role = role,
+                Nome = nome
             });
         }
 
