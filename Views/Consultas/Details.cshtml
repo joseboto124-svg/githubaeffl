@@ -1,0 +1,23 @@
+@model ClinicaDentistas.Models.Consulta
+@{ ViewData["Title"] = "Detalhes da Consulta"; }
+
+<h2>Consulta #@Model.Id</h2>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Paciente</dt>
+    <dd class="col-sm-9">@Model.Paciente?.Nome</dd>
+    <dt class="col-sm-3">Dentista</dt>
+    <dd class="col-sm-9">@Model.Dentista?.Nome (@Model.Dentista?.Especialidade?.Nome)</dd>
+    <dt class="col-sm-3">Data/Hora</dt>
+    <dd class="col-sm-9">@Model.DataHora.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt class="col-sm-3">Status</dt>
+    <dd class="col-sm-9">@Model.Status</dd>
+    <dt class="col-sm-3">Observações</dt>
+    <dd class="col-sm-9">@Model.Observacoes</dd>
+</dl>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</div>

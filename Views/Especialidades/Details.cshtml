@@ -1,0 +1,30 @@
+@model ClinicaDentistas.Models.Especialidade
+@{ ViewData["Title"] = "Detalhes da Especialidade"; }
+
+<h2>@Model.Nome</h2>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-2">Descrição</dt>
+    <dd class="col-sm-10">@Model.Descricao</dd>
+</dl>
+
+<h4>Dentistas</h4>
+@if (Model.Dentistas.Any())
+{
+    <ul class="list-group">
+        @foreach (var d in Model.Dentistas)
+        {
+            <li class="list-group-item">@d.Nome — @d.Cro</li>
+        }
+    </ul>
+}
+else
+{
+    <p class="text-muted">Nenhum dentista nesta especialidade.</p>
+}
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</div>

@@ -1,0 +1,44 @@
+@model ClinicaDentistas.Models.Consulta
+@{ ViewData["Title"] = "Nova Consulta"; }
+
+<h2>Nova Consulta</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="PacienteId" class="form-label"></label>
+                <select asp-for="PacienteId" asp-items="ViewBag.PacienteId" class="form-select">
+                    <option value="">-- Selecione o paciente --</option>
+                </select>
+                <span asp-validation-for="PacienteId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DentistaId" class="form-label"></label>
+                <select asp-for="DentistaId" asp-items="ViewBag.DentistaId" class="form-select">
+                    <option value="">-- Selecione o dentista --</option>
+                </select>
+                <span asp-validation-for="DentistaId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="DataHora" class="form-label"></label>
+                <input asp-for="DataHora" class="form-control" type="datetime-local" />
+                <span asp-validation-for="DataHora" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" asp-items="Html.GetEnumSelectList<ClinicaDentistas.Models.StatusConsulta>()" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Observacoes" class="form-label"></label>
+                <textarea asp-for="Observacoes" class="form-control" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }

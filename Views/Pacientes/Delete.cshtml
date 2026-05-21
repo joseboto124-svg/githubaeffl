@@ -1,0 +1,15 @@
+@model ClinicaDentistas.Models.Paciente
+@{ ViewData["Title"] = "Excluir Paciente"; }
+
+<h2>Confirmar Exclusão</h2>
+<hr />
+
+<div class="alert alert-danger">
+    Tem certeza que deseja excluir o paciente <strong>@Model.Nome</strong> (CPF: @Model.Cpf)?
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
